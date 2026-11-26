@@ -24,8 +24,8 @@ export default function Register() {
     if (typeof username !== 'string') {
 
       setError({
-        field: 'username', 
-        message: 'Please enter a valid username.' 
+        field: 'username',
+        message: 'Please enter a valid username.'
       });
 
       return;
@@ -33,24 +33,24 @@ export default function Register() {
     if (username === '') {
 
       setError({
-        field: 'username', 
-        message: 'Username is required.' 
+        field: 'username',
+        message: 'Username is required.'
       });
 
       return;
     }
     if (username.length < 3 || username.length > 30) {
       setError({
-        field: 'username', 
-        message: 'Username must be between 3 and 30 characters long.' 
+        field: 'username',
+        message: 'Username must be between 3 and 30 characters long.'
       });
       return;
     }
     const usernameRegex = /^[a-zA-Z0-9_]+$/;
     if (!usernameRegex.test(username)) {
       setError({
-        field: 'username', 
-        message: 'Username can only contain letters, numbers, and underscores.' 
+        field: 'username',
+        message: 'Username can only contain letters, numbers, and underscores.'
       });
       return;
     }
@@ -96,7 +96,7 @@ export default function Register() {
       });
       return;
     }
-    
+
     setError(null);
     console.log('Validation passed. Proceed with registration logic here.');
 
@@ -127,8 +127,8 @@ export default function Register() {
                   <input id="register-username" name="username" autoComplete="username" placeholder="Enter your username" required />
                 </div>
                 {error?.field === 'username' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
               </div>
               <div className="field">
                 <label htmlFor="register-password">Password</label>
@@ -136,8 +136,8 @@ export default function Register() {
                   <input id="register-password" type="password" name="password" autoComplete="new-password" placeholder="Enter your password" aria-describedby="password-help" required />
                 </div>
                 {error?.field === 'password' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
                 <small id="password-help">Choose a strong password to keep your account secure.</small>
               </div>
               <div className="field">
@@ -146,8 +146,8 @@ export default function Register() {
                   <input id="register-confirm" type="password" name="confirmation" autoComplete="new-password" placeholder="Re-enter your password" required />
                 </div>
                 {error?.field === 'confirmation' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
               </div>
               <button className="login-button" type="submit">Register</button>
             </form>
