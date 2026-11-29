@@ -13,9 +13,17 @@ type ValidationError = {
 export default function Register() {
 
   const [error, setError] = useState<ValidationError | null>(null);
+  const [registrationError, setRegistrationError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  function handleRegister(event: FormEvent<HTMLFormElement>) {
+  async function handleRegister(event: FormEvent<HTMLFormElement>) : Promise<void> {
     event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+    setRegistrationError(null);
+
     const formData = new FormData(event.currentTarget);
     const username = formData.get('username');
     const password = formData.get('password');
@@ -98,7 +106,46 @@ export default function Register() {
     }
 
     setError(null);
-    console.log('Validation passed. Proceed with registration logic here.');
+    setIsSubmitting(true);
+
+    try{
+    
+      const response = await fetch(
+        "http://127.0.0.1:3000/api/auth/register",
+        {
+          method: "Post",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: username,
+            password: password
+          })
+        }
+      );
+
+      if (response.status === 201) {
+        window.alert("User registered successfully.");
+        window.location.assign("/login");
+
+      } else if (response.status === 409) {
+        setRegistrationError("Username already exists.");
+
+      } else if (response.status === 400) {
+        setRegistrationError("Invalid registration information.");
+
+      } else {
+        setRegistrationError("Registration failed due to an error.");
+      }
+
+    } catch (error) {
+
+      setRegistrationError("Unable to connect to the server. Please try again.");
+
+    } finally {
+
+      setIsSubmitting(false);
+    }
 
   }
 
@@ -119,7 +166,7 @@ export default function Register() {
               <path d="M20 21h8" stroke="#253f83" strokeWidth="2" />
             </svg>
             <h2 id="register-heading">Create Your Account</h2>
-            <p className="registration-intro">Your NIBM email has been verified. Complete your registration by creating a username and password.</p>
+            <p className="registration-intro">Create a username and password to register your account.</p>
             <form aria-label="Create Your Account" noValidate onSubmit={handleRegister}>
               <div className="field">
                 <label htmlFor="register-username">Username</label>
@@ -149,6 +196,7 @@ export default function Register() {
                   <p className="validation-error">{error.message}</p>
                 )}
               </div>
+              {registrationError && ( <p className="validation-error"> {registrationError} </p> )}
               <button className="login-button" type="submit">Register</button>
             </form>
             <p className="register-line">Already have an account? <a href="/login">Login</a></p>

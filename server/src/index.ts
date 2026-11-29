@@ -1,4 +1,6 @@
 import express from "express";
+import cors from "cors";
+
 import { complaintPool, verifyComplaintDatabase } from "./database.ts";
 import { validateRegistration } from "./validation/registration.ts";
 import { hashPassword } from "./utils/password.ts";
@@ -6,6 +8,11 @@ import { hashPassword } from "./utils/password.ts";
 import type { Request, Response, NextFunction } from "express";
 
 const app = express();
+
+app.use(cors({
+    origin: "http://localhost:5173"
+}))
+
 app.use(express.json());
 const appPort : number = 3000;
 const appHost : string = "127.0.0.1";
@@ -84,6 +91,15 @@ app.use((error: unknown, req: Request, res: Response, next: NextFunction) => {
             res.status(400).json({
                 status: false,
                 message: "Invalid registration information."
+            });
+
+            return;
+        }
+
+        if (error.status === 413) {
+            res.status(413).json({
+                status: false,
+                message: "Request body is too large."
             });
 
             return;
