@@ -39,7 +39,10 @@
   background: linear-gradient(180deg, rgb(10 29 55 / 5%) 0%, rgb(10 29 55 / 13%) 29%, rgb(9 27 54 / 76%) 58%, #0d2140 100%);
 }
 
-.campus-copy { max-width: 32rem; }
+.campus-copy {
+  max-width: 32rem;
+}
+
 .campus-copy::before {
   content: '';
   display: block;
@@ -48,6 +51,7 @@
   margin-bottom: 1.5rem;
   background: #fa5759;
 }
+
 .campus-copy h1 {
   max-width: 10.6em;
   margin: 0;
@@ -57,6 +61,7 @@
   font-weight: 650;
   text-wrap: balance;
 }
+
 .campus-copy p {
   max-width: 29em;
   margin: 1.4rem 0 0;
@@ -71,13 +76,18 @@
   justify-items: center;
   padding: 3rem clamp(1.8rem, 5vw, 6rem);
 }
-.auth-content { width: min(100%, 25rem); }
+
+.auth-content {
+  width: min(100%, 25rem);
+}
+
 .nibm-logo {
   display: block;
   width: min(100%, 16rem);
   height: auto;
   margin: 0 0 2.75rem -1.45rem;
 }
+
 .auth-content h2 {
   margin: 0 0 1.8rem;
   font-size: clamp(2rem, 2.7vw, 2.65rem);
@@ -85,7 +95,12 @@
   letter-spacing: -.045em;
   font-weight: 650;
 }
-.auth-content form { display: grid; gap: 1rem; }
+
+.auth-content form {
+  display: grid;
+  gap: 1rem;
+}
+
 .input-box {
   display: flex;
   align-items: center;
@@ -97,9 +112,20 @@
   color: #68778d;
   background: #fff;
 }
-.input-box > svg { flex: none; }
-.input-box:focus-within { outline: 2px solid var(--blue); outline-offset: 1px; }
-.input-box:has([aria-invalid=true]) { border-color: #af2939; }
+
+.input-box>svg {
+  flex: none;
+}
+
+.input-box:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.input-box.invalid {
+  border-color: #af2939;
+}
+
 .input-box input {
   width: 100%;
   min-width: 0;
@@ -112,12 +138,31 @@
   color: var(--ink);
   outline: none;
 }
-.input-box input::placeholder { color: #626d7e; opacity: 1; }
-.input-box input::-ms-reveal { display: none; }
-.password-eye { flex: none; margin-right: 1rem; }
-.required-error, .response-message { display: none; }
+
+.input-box input::placeholder {
+  color: #626d7e;
+  opacity: 1;
+}
+
+.input-box input::-ms-reveal {
+  display: none;
+}
+
+.password-eye {
+  flex: none;
+  margin-right: 1rem;
+}
+
+.required-error,
+.response-message {
+  display: none;
+}
+
 .field:has(input:user-invalid) .required-error,
-.response-message:target { display: block; }
+.response-message:target {
+  display: block;
+}
+
 .login-button {
   margin-top: .35rem;
   min-height: 3.35rem;
@@ -128,17 +173,51 @@
   font-weight: 650;
   cursor: pointer;
 }
-.login-button:hover { background: #1a326f; }
+
+.login-button:hover {
+  background: #1a326f;
+}
+
 .auth-content :is(button, a):focus-visible {
   outline: 3px solid #4869b9;
   outline-offset: 3px;
 }
-.register-line { margin: 1.55rem 0 0; text-align: center; line-height: 1.6; color: #506078; }
-.register-line a { color: var(--blue); font-weight: 650; text-underline-offset: .2em; }
-.field-error, .session-notice { font-size: .9rem; line-height: 1.45; }
-.field-error { color: #a52132; margin: 0; }
-.field > .field-error { margin-top: .45rem; }
-.session-notice { background: #edf2fa; padding: .8rem 1rem; border-radius: .4rem; margin: 0; }
+
+.register-line {
+  margin: 1.55rem 0 0;
+  text-align: center;
+  line-height: 1.6;
+  color: #506078;
+}
+
+.register-line a {
+  color: var(--blue);
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+
+.validation-error,
+.session-notice {
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.validation-error {
+  color: #a52132;
+  margin: 0;
+}
+
+.field>.validation-error {
+  margin-top: .45rem;
+}
+
+.session-notice {
+  background: #edf2fa;
+  padding: .8rem 1rem;
+  border-radius: .4rem;
+  margin: 0;
+}
+
 .login-footer {
   display: flex;
   align-items: center;
@@ -150,36 +229,100 @@
   line-height: 1.5;
   color: #59677b;
 }
-.policy-links { display: flex; align-items: center; gap: 1.2rem; }
-.policy-links a + a { border-left: 1px solid #c8cfda; padding-left: 1.2rem; }
+
+.policy-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.policy-links a+a {
+  border-left: 1px solid #c8cfda;
+  padding-left: 1.2rem;
+}
 
 @media (width > 48rem) {
   .login-page {
     display: grid;
     grid-template-rows: 1fr auto;
   }
-  .campus-panel { min-height: 0; }
+
+  .campus-panel {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 48rem) {
-  .login-layout { grid-template-columns: minmax(0, 1fr); align-content: start; padding: .8rem; }
-  .campus-panel { min-height: 17rem; padding: 1.75rem; background-position: center 32%; }
-  .campus-panel::before { background: linear-gradient(85deg, rgb(9 27 54 / 95%), rgb(9 27 54 / 82%) 40%, rgb(9 27 54 / 32%)); }
-  .campus-copy { max-width: 27rem; }
-  .campus-copy h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
-  .campus-copy::before { width: 2.2rem; height: .2rem; margin-bottom: .9rem; }
-  .campus-copy p { margin-top: .8rem; line-height: 1.5; }
-  .auth-panel { padding: 2rem .75rem 2.5rem; }
-  .nibm-logo { width: 13.5rem; margin: 0 0 1.2rem -1.25rem; }
+  .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: .8rem;
+  }
+
+  .campus-panel {
+    min-height: 17rem;
+    padding: 1.75rem;
+    background-position: center 32%;
+  }
+
+  .campus-panel::before {
+    background: linear-gradient(85deg, rgb(9 27 54 / 95%), rgb(9 27 54 / 82%) 40%, rgb(9 27 54 / 32%));
+  }
+
+  .campus-copy {
+    max-width: 27rem;
+  }
+
+  .campus-copy h1 {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+  }
+
+  .campus-copy::before {
+    width: 2.2rem;
+    height: .2rem;
+    margin-bottom: .9rem;
+  }
+
+  .campus-copy p {
+    margin-top: .8rem;
+    line-height: 1.5;
+  }
+
+  .auth-panel {
+    padding: 2rem .75rem 2.5rem;
+  }
+
+  .nibm-logo {
+    width: 13.5rem;
+    margin: 0 0 1.2rem -1.25rem;
+  }
 }
 
 @media (max-width: 30rem) {
-  .campus-panel { padding: 1.4rem; min-height: 15rem; }
-  .login-footer { flex-wrap: wrap; justify-content: center; gap: .45rem 1rem; text-align: center; }
+  .campus-panel {
+    padding: 1.4rem;
+    min-height: 15rem;
+  }
+
+  .login-footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem 1rem;
+    text-align: center;
+  }
 }
 
 @media (forced-colors: active) {
-  .login-button { border: 1px solid ButtonText; }
-  .campus-panel { background: Canvas; color: CanvasText; }
-  .campus-copy p { color: CanvasText; }
+  .login-button {
+    border: 1px solid ButtonText;
+  }
+
+  .campus-panel {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .campus-copy p {
+    color: CanvasText;
+  }
 }
