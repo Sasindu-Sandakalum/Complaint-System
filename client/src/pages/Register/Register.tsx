@@ -13,9 +13,17 @@ type ValidationError = {
 export default function Register() {
 
   const [error, setError] = useState<ValidationError | null>(null);
+  const [registrationError, setRegistrationError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  function handleRegister(event: FormEvent<HTMLFormElement>) {
+  async function handleRegister(event: FormEvent<HTMLFormElement>) : Promise<void> {
     event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+    setRegistrationError(null);
+
     const formData = new FormData(event.currentTarget);
     const username = formData.get('username');
     const password = formData.get('password');
@@ -24,8 +32,8 @@ export default function Register() {
     if (typeof username !== 'string') {
 
       setError({
-        field: 'username', 
-        message: 'Please enter a valid username.' 
+        field: 'username',
+        message: 'Please enter a valid username.'
       });
 
       return;
@@ -33,24 +41,24 @@ export default function Register() {
     if (username === '') {
 
       setError({
-        field: 'username', 
-        message: 'Username is required.' 
+        field: 'username',
+        message: 'Username is required.'
       });
 
       return;
     }
     if (username.length < 3 || username.length > 30) {
       setError({
-        field: 'username', 
-        message: 'Username must be between 3 and 30 characters long.' 
+        field: 'username',
+        message: 'Username must be between 3 and 30 characters long.'
       });
       return;
     }
     const usernameRegex = /^[a-zA-Z0-9_]+$/;
     if (!usernameRegex.test(username)) {
       setError({
-        field: 'username', 
-        message: 'Username can only contain letters, numbers, and underscores.' 
+        field: 'username',
+        message: 'Username can only contain letters, numbers, and underscores.'
       });
       return;
     }
@@ -96,9 +104,48 @@ export default function Register() {
       });
       return;
     }
-    
+
     setError(null);
-    console.log('Validation passed. Proceed with registration logic here.');
+    setIsSubmitting(true);
+
+    try{
+    
+      const response = await fetch(
+        "http://127.0.0.1:3000/api/auth/register",
+        {
+          method: "Post",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: username,
+            password: password
+          })
+        }
+      );
+
+      if (response.status === 201) {
+        window.alert("User registered successfully.");
+        window.location.assign("/login");
+
+      } else if (response.status === 409) {
+        setRegistrationError("Username already exists.");
+
+      } else if (response.status === 400) {
+        setRegistrationError("Invalid registration information.");
+
+      } else {
+        setRegistrationError("Registration failed due to an error.");
+      }
+
+    } catch (error) {
+
+      setRegistrationError("Unable to connect to the server. Please try again.");
+
+    } finally {
+
+      setIsSubmitting(false);
+    }
 
   }
 
@@ -119,7 +166,7 @@ export default function Register() {
               <path d="M20 21h8" stroke="#253f83" strokeWidth="2" />
             </svg>
             <h2 id="register-heading">Create Your Account</h2>
-            <p className="registration-intro">Your NIBM email has been verified. Complete your registration by creating a username and password.</p>
+            <p className="registration-intro">Create a username and password to register your account.</p>
             <form aria-label="Create Your Account" noValidate onSubmit={handleRegister}>
               <div className="field">
                 <label htmlFor="register-username">Username</label>
@@ -127,8 +174,8 @@ export default function Register() {
                   <input id="register-username" name="username" autoComplete="username" placeholder="Enter your username" required />
                 </div>
                 {error?.field === 'username' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
               </div>
               <div className="field">
                 <label htmlFor="register-password">Password</label>
@@ -136,8 +183,8 @@ export default function Register() {
                   <input id="register-password" type="password" name="password" autoComplete="new-password" placeholder="Enter your password" aria-describedby="password-help" required />
                 </div>
                 {error?.field === 'password' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
                 <small id="password-help">Choose a strong password to keep your account secure.</small>
               </div>
               <div className="field">
@@ -146,9 +193,10 @@ export default function Register() {
                   <input id="register-confirm" type="password" name="confirmation" autoComplete="new-password" placeholder="Re-enter your password" required />
                 </div>
                 {error?.field === 'confirmation' && (
-                    <p className="validation-error">{error.message}</p>
-                  )}
+                  <p className="validation-error">{error.message}</p>
+                )}
               </div>
+              {registrationError && ( <p className="validation-error"> {registrationError} </p> )}
               <button className="login-button" type="submit">Register</button>
             </form>
             <p className="register-line">Already have an account? <a href="/login">Login</a></p>
