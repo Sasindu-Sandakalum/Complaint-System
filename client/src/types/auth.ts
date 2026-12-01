@@ -2,6 +2,7 @@ export type AccountRole = "User" | "Moderator" | "Authoritative" | "Administrato
 
 export type AuthenticatedAccount = {
     accountId: number;
+    username: string;
     role: AccountRole;
 };
 

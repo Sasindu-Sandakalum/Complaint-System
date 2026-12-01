@@ -3,6 +3,7 @@ import './Login.css';
 import { useState } from 'react';
 
 import type { FormEvent } from 'react';
+import type { AuthResponse } from '../../types/auth';
 
 
 type LoginField = 'username' | 'password'
@@ -15,9 +16,14 @@ type ValidationError = {
 export default function Login() {
 
   const [error, setError] = useState<ValidationError | null>(null);
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
-  function handleLogin(event: FormEvent<HTMLFormElement>) {
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isSubmitting) return;
+    setLoginError(null);
 
     const formData = new FormData(event.currentTarget);
     const username = formData.get('username');
@@ -58,9 +64,37 @@ export default function Login() {
 
     setError(null);
 
-    console.log("Successfully Validated")
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('http://127.0.0.1:3000/api/auth/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const result: AuthResponse = await response.json();
 
+      if (!response.ok || !result.status) {
+        setLoginError(result.message || 'Login failed. Please try again.');
+        return;
+      }
+      if (!result.account?.role) {
+        setLoginError('The server did not return an account role.');
+        return;
+      }
 
+      if (result.account.role === 'User') {
+        window.location.assign('/user/dashboard');
+      } else {
+        console.log(result.account.role);
+      }
+    } catch (error) {
+      setLoginError(error instanceof SyntaxError
+        ? 'The server returned an unreadable response. Please try again.'
+        : 'Unable to connect to the server. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -94,7 +128,10 @@ export default function Login() {
                 <p className="validation-error">{error.message}</p>
               )}
             </div>
-            <button className="login-button" type="submit">Login</button>
+            {loginError && <p className="validation-error" role="alert">{loginError}</p>}
+            <button className="login-button" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Logging in…' : 'Login'}
+            </button>
           </form>
           <p className="register-line">Don't have an account? <a href="/register">Register</a></p>
         </div>

@@ -1,0 +1,75 @@
+.submission-panel {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.submission-panel fieldset {
+    display: grid;
+    gap: .85rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.submission-panel label {
+    display: grid;
+    gap: .35rem;
+    font-weight: 600;
+}
+
+.submission-panel :is(input:not([type=checkbox]), textarea, select) {
+    width: 100%;
+    padding: .65rem;
+    border: 1px solid #b8bfcd;
+    border-radius: .4rem;
+    font: inherit;
+}
+
+.submission-panel .db-primary {
+    justify-self: start;
+}
+
+.submission-panel article {
+    padding-block: 1rem;
+    border-top: 1px solid #dce1eb;
+}
+
+.submission-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-block: 1rem;
+}
+
+.submission-filters button {
+    padding: .4rem .8rem;
+    border: 1px solid #b8bfcd;
+    border-radius: .4rem;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+}
+
+.submission-filters button[aria-pressed="true"] {
+    background: var(--nibm-blue);
+    color: white;
+}
+
+.submission-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.submission-images div {
+    display: grid;
+    gap: .25rem;
+}
+
+.submission-images img {
+    width: 7rem;
+    height: 6rem;
+    object-fit: contain;
+}
