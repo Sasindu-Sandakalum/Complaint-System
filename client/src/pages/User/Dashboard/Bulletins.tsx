@@ -1,7 +1,8 @@
+import DashboardEngagement, { type Engagement } from "../../../components/DashboardEngagement";
 import { useEffect, useState } from "react";
 
 type Bulletin = {
-    id: number;
+    id: number; engagement?: Engagement;
     title: string;
     description: string;
     imageUrl: string | null;
@@ -51,6 +52,7 @@ export default function Bulletins({ section, latest }: { section: BulletinSectio
                         {item.imageUrl && <img className="db-poster" src={item.imageUrl} alt="" />}
                         <h3>{item.title}</h3>
                         <p className="db-preview">{item.description}</p>
+                        {item.engagement && <DashboardEngagement kind={section === "notices" ? "notice" : "announcement"} id={item.id} initial={item.engagement} />}
                         <div className="db-card-meta">
                             <time dateTime={item.publishedAt}>Published {new Date(item.publishedAt).toLocaleString("en-GB")}</time>
                             <button className="db-link" type="button" aria-haspopup="dialog" aria-controls={detailsId}

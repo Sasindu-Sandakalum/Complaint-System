@@ -1,4 +1,6 @@
+﻿import ModeratorDashboard from "./pages/Moderator/Dashboard/ModeratorDashboard.tsx";
 import Login from "./pages/Login/Login";
+import AuthoritativeDashboard from "./pages/Authoritative/Dashboard/AuthoritativeDashboard";
 import Register from "./pages/Register/Register";
 import UserDashboard from "./pages/User/Dashboard/UserDashboard";
 
@@ -10,7 +12,7 @@ import type { BulletinSection } from "./pages/User/Dashboard/Bulletins";
 
 type DashboardAccess = "checking" | "signed-out" | "denied" | "error" | { username: string };
 
-function UserDashboardRoute({ section }: { section?: BulletinSection | "create" | "mine" }) {
+function DashboardRoute({ section, role = "User" }: { role?: "User" | "Moderator" | "Authoritative"; section?: BulletinSection | "create" | "mine" }) {
   const [access, setAccess] = useState<DashboardAccess>("checking");
 
   useEffect(() => {
@@ -37,7 +39,7 @@ function UserDashboardRoute({ section }: { section?: BulletinSection | "create" 
           setAccess("error");
           return;
         }
-        setAccess(session.account.role === "User" ? { username: session.account.username } : "denied");
+        setAccess(session.account.role === role ? { username: session.account.username } : "denied");
       } catch {
         if (active) setAccess("error");
       }
@@ -45,7 +47,7 @@ function UserDashboardRoute({ section }: { section?: BulletinSection | "create" 
 
     void checkSession();
     return () => { active = false; };
-  }, []);
+  }, [role]);
 
   if (access === "signed-out") return <Navigate to="/login" replace />;
   if (access === "denied") return <main><h1>403 Access Denied</h1></main>;
@@ -53,6 +55,8 @@ function UserDashboardRoute({ section }: { section?: BulletinSection | "create" 
     return <main><p role="alert">Unable to check your session. Please refresh to try again.</p></main>;
   }
   if (access === "checking") return <main><p role="status">Checking your session…</p></main>;
+  if (role === "Moderator") return <ModeratorDashboard username={access.username} />;
+  if (role === "Authoritative") return <AuthoritativeDashboard username={access.username} />;
   return <UserDashboard username={access.username} section={section} />;
 }
 
@@ -63,11 +67,13 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login/>}/>
         <Route path="/register" element={<Register/>}/>
-        <Route path="/user/dashboard" element={<UserDashboardRoute/>}/>
-        <Route path="/submissions/new" element={<UserDashboardRoute section="create"/>}/>
-        <Route path="/my-submissions" element={<UserDashboardRoute section="mine"/>}/>
-        <Route path="/announcements" element={<UserDashboardRoute section="announcements"/>}/>
-        <Route path="/notices" element={<UserDashboardRoute section="notices"/>}/>
+        <Route path="/moderator/dashboard" element={<DashboardRoute key="moderator" role="Moderator"/>}/>
+        <Route path="/authoritative/dashboard" element={<DashboardRoute key="authoritative" role="Authoritative"/>}/>
+        <Route path="/user/dashboard" element={<DashboardRoute/>}/>
+        <Route path="/submissions/new" element={<DashboardRoute section="create"/>}/>
+        <Route path="/my-submissions" element={<DashboardRoute section="mine"/>}/>
+        <Route path="/announcements" element={<DashboardRoute section="announcements"/>}/>
+        <Route path="/notices" element={<DashboardRoute section="notices"/>}/>
         <Route path="/userDashboard" element={<Navigate to="/user/dashboard" replace/>}/>
       </Routes>
     </BrowserRouter>

@@ -1,3 +1,4 @@
+import DashboardHeader from "../../../components/DashboardHeader";
 import "./UserDashboard.css";
 import Bulletins, { type BulletinSection } from "./Bulletins";
 import PublicSubmissionFeed from "./PublicSubmissionFeed";
@@ -42,7 +43,7 @@ export default function UserDashboard({ username, section }: { username: string;
                     <symbol id="db-i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
                     <symbol id="db-i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5m4-12 4 4-4 4m-6-4h10" /></symbol>
                     <symbol id="db-i-complaint" viewBox="0 0 24 24"><path d="M20 14a3 3 0 0 1-3 3h-6l-5 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z" /><path d="M11.5 6.5v4m0 2.6v.2" /></symbol>
-                    <symbol id="db-i-feedback" viewBox="0 0 24 24"><path d="M21 11a8.5 8.5 0 0 1-8.8 8.5 11 11 0 0 1-3.3-.5L4 21l.9-4.5A8 8 0 0 1 3 11a9 9 0 0 1 18 0Z" /><path d="M8.5 12.5a4 4 0 0 0 7 0M9 8.3v.3m6-.3v.3" /></symbol>
+                    <symbol id="own-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol><symbol id="db-i-feedback" viewBox="0 0 24 24"><path d="M21 11a8.5 8.5 0 0 1-8.8 8.5 11 11 0 0 1-3.3-.5L4 21l.9-4.5A8 8 0 0 1 3 11a9 9 0 0 1 18 0Z" /><path d="M8.5 12.5a4 4 0 0 0 7 0M9 8.3v.3m6-.3v.3" /></symbol>
                     <symbol id="db-i-suggestion" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4.4-4-9a7 7 0 1 1 14 0c0 4.6-4 5-4 9ZM10 21h4" /></symbol>
                     <symbol id="db-i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 14 0v10c-5 4-9-4-14 0" /></symbol>
                     <symbol id="db-i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v5m10-5v5M3 11h18" /></symbol>
@@ -67,9 +68,15 @@ export default function UserDashboard({ username, section }: { username: string;
                         <path d="M317 80h52q7 0 7 7v25q0 7-7 7h-5v10l-13-10h-34q-7 0-7-7V87q0-7 7-7Z" fill="var(--nibm-red)" />
                         <g fill="#ffffff"><circle cx="329" cy="100" r="3" /><circle cx="342" cy="100" r="3" /><circle cx="355" cy="100" r="3" /></g>
                     </symbol>
+                    <symbol id="mod-i-message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></symbol>
+                    <symbol id="mod-i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></symbol>
+                    <symbol id="mod-i-tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10z" /><circle cx="7" cy="7.5" r=".8" /></symbol>
+                    <symbol id="mod-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></symbol>
+                    <symbol id="mod-i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" /></symbol>
+                    <symbol id="mod-i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
                 </defs>
             </svg>
-            <header className="db-header">
+            <DashboardHeader>
                 <div className="db-header-inner">
                     <button className="db-icon-button db-menu-toggle" type="button" popoverTarget="db-drawer" aria-label="Open navigation"><svg className="db-icon" aria-hidden="true"><use href="#db-i-menu" /></svg></button>
                     <a className="db-brand" href="/user/dashboard" aria-label="Anonymous Complaint System home">
@@ -116,7 +123,7 @@ export default function UserDashboard({ username, section }: { username: string;
                         </div>
                     </div>
                 </div>
-            </header>
+            </DashboardHeader>
             <nav id="db-drawer" className="db-drawer" popover="auto" aria-label="Mobile navigation">
                 <div className="db-drawer-top"><span className="db-brand"><svg className="db-icon" aria-hidden="true"><use href="#db-i-brand" /></svg><span>Anonymous<br />Complaint System</span></span><button className="db-icon-button" type="button" popoverTarget="db-drawer" popoverTargetAction="hide" aria-label="Close navigation"><svg className="db-icon" aria-hidden="true"><use href="#db-i-close" /></svg></button></div>
                 <a href="/user/dashboard" aria-current={section ? undefined : "page"}>Home</a>
@@ -156,3 +163,4 @@ export default function UserDashboard({ username, section }: { username: string;
         </div>
     );
 }
+

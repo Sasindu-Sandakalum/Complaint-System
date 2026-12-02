@@ -18,3 +18,15 @@ ALTER TABLE submission
 UPDATE submission SET public_requested = (published_at IS NOT NULL) WHERE public_requested IS NULL;
 ALTER TABLE submission ALTER COLUMN public_requested SET DEFAULT false,
     ALTER COLUMN public_requested SET NOT NULL;
+
+ALTER TABLE submission
+    ADD COLUMN IF NOT EXISTS review_status text NOT NULL DEFAULT 'Pending'
+        CHECK (review_status IN ('Pending', 'Approved', 'Declined')),
+    ADD COLUMN IF NOT EXISTS publicity_decision text CHECK (publicity_decision IN ('Approved', 'Declined'));
+
+UPDATE submission SET review_status = 'Approved', publicity_decision = 'Approved'
+WHERE published_at IS NOT NULL AND public_requested AND review_status = 'Pending';
+
+ALTER TABLE submission
+    ADD COLUMN IF NOT EXISTS publicity_decline_reason text,
+    ADD COLUMN IF NOT EXISTS submission_decline_reason text;

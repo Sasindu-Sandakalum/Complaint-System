@@ -85,6 +85,10 @@ export default function Login() {
 
       if (result.account.role === 'User') {
         window.location.assign('/user/dashboard');
+      } else if (result.account.role === 'Moderator') {
+        window.location.assign('/moderator/dashboard');
+      } else if (result.account.role === 'Authoritative') {
+        window.location.assign('/authoritative/dashboard');
       } else {
         console.log(result.account.role);
       }

@@ -276,7 +276,7 @@
     font-size: .92rem;
 }
 
-.db-primary,
+.db-page .db-primary,
 .db-page .db-small-action {
     display: inline-flex;
     align-items: center;
@@ -292,8 +292,12 @@
     box-shadow: 0 2px 4px #1b1a5020;
 }
 
-.db-primary:hover {
+.db-page .db-primary:hover {
     background: var(--ink);
+}
+
+.db-page button.db-primary:disabled {
+    background: var(--muted);
 }
 
 .db-columns {
@@ -386,12 +390,106 @@
     height: 1rem;
 }
 
-.db-submission h2 {
-    margin-top: .65rem;
-    font-size: clamp(1.15rem, 1.7vw, 1.46rem);
+.db-card.db-submission {
+    --post-padding: clamp(1rem, 2vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--post-padding);
+    background: #fff;
+    border: 1px solid #d4deed;
+    border-radius: 1rem;
+    box-shadow: 0 3px 12px #1b1a500c;
+    overflow-wrap: anywhere;
+}
+
+.db-submission > .db-card-top {
+    margin-inline: calc(-1 * var(--post-padding));
+    padding: .75rem var(--post-padding);
+    border-bottom: 1px solid #dce5f2;
+    border-radius: 1rem 1rem 0 0;
+    background: linear-gradient(105deg, var(--blue-tint), #f7f9fd);
+}
+
+.db-submission .db-card-top .db-type {
+    gap: .65rem;
+    margin-inline-end: auto;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: .88rem;
+}
+
+.db-submission .db-type .db-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+    padding: .51rem;
+    border-radius: 50%;
+    background: var(--nibm-blue);
+    color: white;
+}
+
+.db-submission .db-complaint .db-icon {
+    background: var(--nibm-red);
+}
+
+.db-submission .db-suggestion .db-icon {
+    background: var(--ink);
+}
+
+.db-submission .db-id {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.db-submission .db-report {
+    margin-left: 0;
+}
+
+.db-submission > h2 {
+    margin-top: 1rem;
+    color: var(--ink);
+    font-size: clamp(1.15rem, 1.65vw, 1.45rem);
     font-weight: 780;
     line-height: 1.35;
-    letter-spacing: -.038em;
+    letter-spacing: -.035em;
+}
+
+.db-submission > .db-card-copy {
+    margin-top: .4rem;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.65;
+}
+
+.db-submission > :has(+ .db-submission-footer) {
+    margin-bottom: auto;
+}
+
+.db-submission > .db-submission-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem .75rem;
+    margin: 1rem calc(-1 * var(--post-padding)) 0;
+    padding: .65rem var(--post-padding);
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 1rem 1rem;
+    background: #f8faff;
+}
+
+.db-submission-footer .db-link {
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: .25rem;
+}
+
+.db-submission .db-reaction {
+    border-radius: 2rem;
+    background: var(--blue-tint);
+    color: var(--nibm-blue);
+    font-variant-numeric: tabular-nums;
 }
 
 .db-preview {
@@ -408,6 +506,15 @@
 .db-photo {
     position: relative;
     margin-top: 1rem;
+}
+
+.submission-image-count {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .3rem;
+    margin-top: .35rem;
+    font-size: .8rem;
 }
 
 .db-photo img {
@@ -984,4 +1091,26 @@
     .db-initial {
         flex: none;
     }
+}
+.db-engagement button.db-reaction { cursor: pointer; }
+.db-engagement button.db-reaction[aria-pressed="true"] { border-color: var(--nibm-blue); color: var(--nibm-blue); background: var(--blue-tint); }
+.public-details .public-id { margin-inline-start: auto; }
+.public-details .db-report { margin-left: 0; }
+.public-details .review-header button, .public-details .review-photo button, .public-details .db-report > button {
+    border: 0; border-radius: 0; background: transparent; color: var(--ink);
+}
+.public-details .review-photo button svg { filter: drop-shadow(0 0 2px white) drop-shadow(0 0 2px white); }
+.public-details .public-rating, .public-details .public-reactions { margin-top: 1rem; }
+.public-details .db-engagement { margin: .3rem 0 0; padding: 0; border: 0; }
+.public-details .db-engagement button { border: 0; background: transparent; font-size: 1.4rem; color: var(--nibm-blue); }
+
+.db-header .db-panel {
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    min-width: min(10rem, calc(100vw - 16px));
+}
+.db-header .db-nav-panel {
+    min-width: min(12rem, calc(100vw - 16px));
 }
