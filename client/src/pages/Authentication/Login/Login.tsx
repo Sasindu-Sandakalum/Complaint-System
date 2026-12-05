@@ -10,6 +10,8 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
+
   //Frontend validation
 
   const validateForm = (username: string, password: string) => {
@@ -112,7 +114,7 @@ export default function Login() {
     }
 
     
-  }
+  };
 
 
   return (

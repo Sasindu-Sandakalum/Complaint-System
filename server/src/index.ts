@@ -41,9 +41,11 @@ const sessionDuration = 60 * 60 * 1000;
 app.use(cors({
     origin: frontendOrigin,
     credentials: true
-}))
+}));
 
 app.use(express.json());
+
+//session creation
 
 app.use(session({
     secret: randomBytes(32).toString("hex"),
