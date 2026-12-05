@@ -42,8 +42,11 @@ app.use(cors({
     origin: frontendOrigin,
     credentials: true
 }));
+}));
 
 app.use(express.json());
+
+//session creation
 
 //session creation
 
