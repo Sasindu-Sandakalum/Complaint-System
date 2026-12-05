@@ -3,14 +3,14 @@ import './Login.css';
 import { useState, type FormEvent } from "react";
 import { useNavigate } from 'react-router';
 
+
+
 export default function Login() {
 
   const navigate = useNavigate();
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-
-  const navigate = useNavigate();
 
   //Frontend validation
 
