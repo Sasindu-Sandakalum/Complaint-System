@@ -45,12 +45,14 @@ const sessionCookieName = "complaint.sid";
 app.use(cors({
     origin: frontendOrigin,
     credentials: true
-}))
+}));
 
 app.use(express.json());
 
+//session creation
+
 app.use(session({
-    name: sessionCookieName,
+    // name: sessionCookieName,
     secret: randomBytes(32).toString("hex"),
     resave: false,
     saveUninitialized: false,
@@ -58,7 +60,8 @@ app.use(session({
         httpOnly: true,
         secure: false,
         sameSite: "strict",
-        path: "/"
+        // path: "/"
+        maxAge: sessionDuration
     }
 }));
 
@@ -163,15 +166,36 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
-        return res.status(200).json({
-            success: true,
-            message: "Successfully registered",
+        req.session.regenerate((error) => {
 
-            user: {
-                acc_id: account.acc_id,
-                username: account.username,
-                role: account.role
+            if(error) {
+                return res.status(500).json({
+                    success: false,
+                    message: "Unable to create session"
+                });
             }
+
+            req.session.acc_id = account.acc_id;
+
+            req.session.save((error) => {
+
+                if (error) {
+                    return res.status(500).json({
+                        success: false,
+                        message: "Unable to save session"
+                    });
+                }
+
+                return res.status(200).json({
+                    success: true,
+                    message: "Login successful",
+                    user: {
+                        acc_id: account.acc_id,
+                        username: account.username,
+                        role: account.role
+                    }
+                });
+            });
         });
 
     } catch(error) {
@@ -312,57 +336,101 @@ app.post("/api/login", async (req, res) => {
 //     }
 // });
 
+app.get("/api/auth/me", async (req,res) => {
 
-app.get("/api/auth/session", (req: Request, res: Response) => {
-
-    res.set("Cache-Control", "no-store");
-
-    const auth = req.session.auth;
-
-    if (auth === undefined) {
-        res.status(401).json({
-            status: false,
-            message: "Authentication required."
-        });
-
-        return;
-    }
-
-    if (Date.now() >= auth.expiresAt) {
-
-        req.session.destroy((error) => {
-
-            if (error) {
-                res.status(500).json({
-                    status: false,
-                    message: "Unable to destroy expired session."
-                });
-
-                return;
-            }
-
-            res.clearCookie(sessionCookieName, {
-                path: "/"
+    try{
+        if(!req.session.acc_id){
+            return res.status(401).json({
+                message: "Not authenticated"
             });
-
-            res.status(401).json({
-                status: false,
-                message: "Session has expired."
-            });
-        });
-
-        return;
-    }
-
-    res.status(200).json({
-        status: true,
-        message: "Session is valid.",
-        account: {
-            accountId: auth.accountId,
-            role: auth.role
         }
-    });
-});
+
+        const result = await complaintPool.query(
+            `SELECT acc_id, username, role, acc_status
+            FROM account
+            WHERE acc_id = $1`,
+            [req.session.acc_id]
+        );
+
+        const account = result.rows[0];
+
+        if(!account || account.acc_status){
+            return res.status(401).json({
+                success: false,
+                message: "Account unavailable"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user: {
+                acc_id: account.acc_id,
+                username: account.username,
+                role: account.role
+            }
+        });
+
+    } catch (error) {
+        
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+})
+
+
+// app.get("/api/auth/session", (req: Request, res: Response) => {
+
+//     res.set("Cache-Control", "no-store");
+
+//     const auth = req.session.auth;
+
+//     if (auth === undefined) {
+//         res.status(401).json({
+//             status: false,
+//             message: "Authentication required."
+//         });
+
+//         return;
+//     }
+
+//     if (Date.now() >= auth.expiresAt) {
+
+//         req.session.destroy((error) => {
+
+//             if (error) {
+//                 res.status(500).json({
+//                     status: false,
+//                     message: "Unable to destroy expired session."
+//                 });
+
+//                 return;
+//             }
+
+//             res.clearCookie(sessionCookieName, {
+//                 path: "/"
+//             });
+
+//             res.status(401).json({
+//                 status: false,
+//                 message: "Session has expired."
+//             });
+//         });
+
+//         return;
+//     }
+
+//     res.status(200).json({
+//         status: true,
+//         message: "Session is valid.",
+//         account: {
+//             accountId: auth.accountId,
+//             role: auth.role
+//         }
+//     });
+// });
 
 
 app.post("/api/auth/logout", (req: Request, res: Response) => {

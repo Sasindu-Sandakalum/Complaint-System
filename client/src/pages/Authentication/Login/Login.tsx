@@ -1,11 +1,14 @@
 import './Login.css';
 
 import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   //Frontend validation
 
@@ -73,9 +76,25 @@ export default function Login() {
       setError(null);
       setSuccess(true);
 
-      console.log("Account ID:", data.user.acc_id);
-      console.log("Username:", data.user.username);
-      console.log("Role:", data.user.role);
+      if(data.user.role === "Administrator") {
+        navigate("/administrator/dashboard", {
+          replace: true
+        });
+      } else if(data.user.role === "Authoritative") {
+        navigate("/authoritative/dashboard", {
+          replace: true
+        });
+      } else if(data.user.role === "Moderator") {
+        navigate("/moderator/dashboard", {
+          replace: true
+        });
+      } else if(data.user.role === "User") {
+        navigate("/user/dashboard", {
+          replace: true
+        });
+      } else {
+        setError("Unknown account role");
+      }
 
     } catch(error) {
       console.error("Logging error : ", error);
@@ -85,7 +104,7 @@ export default function Login() {
     }
 
     
-  }
+  };
 
 
   return (
