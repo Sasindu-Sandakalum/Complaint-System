@@ -1,8 +1,11 @@
 import './Login.css';
 
 import { useState, type FormEvent } from "react";
+import { useNavigate } from 'react-router';
 
 export default function Login() {
+
+  const navigate = useNavigate();
 
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -49,9 +52,10 @@ export default function Login() {
     try{
 
       const response = await fetch(
-        "http://localhost:3000/api/login",
+        "http://127.0.0.1:3000/api/login",
         {
           method: "POST",
+          credentials: "include",
           headers: {
             "Content-Type": "application/json"
           },
@@ -73,9 +77,32 @@ export default function Login() {
       setError(null);
       setSuccess(true);
 
-      console.log("Account ID:", data.user.acc_id);
-      console.log("Username:", data.user.username);
-      console.log("Role:", data.user.role);
+      console.log("Account ID:", data.account.acc_id);
+      console.log("Username:", data.account.username);
+      console.log("Role:", data.account.role);
+
+      switch(data.account.role){
+
+        case "User":
+          navigate("/user/dashboard", {replace: true});
+          break;
+
+        case "Moderator":
+          navigate("/moderator/dashboard", {replace: true});
+          break;
+        
+        case "Authoritative":
+          navigate("/authoritative/dashboard", {replace: true});
+          break;
+          
+        case "Administrator":
+          navigate("/administrator/dashboard", {replace: true});
+          break;
+
+        default:
+          setError("Invalid account role");
+          break;
+      }
 
     } catch(error) {
       console.error("Logging error : ", error);
