@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import session from "express-session";
+import dotenv from "dotenv";
 
 import { complaintPool, verifyComplaintDatabase } from "./database.ts";
 import { validateRegistration } from "./validation/registration.ts";
@@ -8,6 +9,10 @@ import { hashPassword, verifyPassword } from "./utils/password.ts";
 import { randomBytes } from "node:crypto";
 
 import type { Request, Response, NextFunction } from "express";
+import bcrypt from "bcryptjs";
+import { Pool } from "pg";
+
+dotenv.config();
 
 type AccountRole = "User" | "Moderator" | "Authoritative" | "Administrator";
 
@@ -40,12 +45,14 @@ const sessionCookieName = "complaint.sid";
 app.use(cors({
     origin: frontendOrigin,
     credentials: true
-}))
+}));
 
 app.use(express.json());
 
+//session creation
+
 app.use(session({
-    name: sessionCookieName,
+    // name: sessionCookieName,
     secret: randomBytes(32).toString("hex"),
     resave: false,
     saveUninitialized: false,
@@ -53,7 +60,8 @@ app.use(session({
         httpOnly: true,
         secure: false,
         sameSite: "strict",
-        path: "/"
+        // path: "/"
+        maxAge: sessionDuration
     }
 }));
 
@@ -104,182 +112,325 @@ app.post("/api/auth/register", async (req: Request, res: Response) => {
 });
 
 
-app.post("/api/auth/login", async (req: Request, res: Response) => {
+app.post("/api/login", async (req, res) => {
 
-    res.set("Cache-Control", "no-store");
+    try{
+        const {username, password} = req.body;
 
-    if (req.get("Origin") !== frontendOrigin) {
-        res.status(403).json({
-            status: false,
-            message: "Request origin is not permitted."
-        });
+        if(!username || !password) {
+            return res.status(400).json({
+                success: false,
+                message: "Username and password are required"
+            });
+        }
 
-        return;
-    }
+        if(typeof username !== "string" || typeof password !== "string"){
+            return res.status(401).json({
+                success: false,
+                message: "Invalid username or password"
+            });
+        }
 
-    const body: unknown = req.body;
-
-    const loginData = validateRegistration(body);
-
-    if (loginData === null) {
-        res.status(400).json({
-            status: false,
-            message: "Invalid login information."
-        });
-
-        return;
-    }
-
-    try {
-
-        const result = await complaintPool.query<AccountRecord>(
-            `SELECT acc_id, password_hash, acc_status, role
+        const result = await complaintPool.query(
+            `SELECT acc_id, username, password_hash, role, acc_status
             FROM account
-            WHERE LOWER(username COLLATE "C") =
-                LOWER($1::text COLLATE "C")`,
-            [loginData.username]
+            WHERE username = $1`,
+            [username.trim()]
         );
+
+        if(result.rows.length === 0){
+            return res.status(401).json({
+                success: false,
+                message: "Invalid username or password"
+            });
+        };
 
         const account = result.rows[0];
 
-        if (account === undefined) {
-            res.status(401).json({
-                status: false,
-                message: "Invalid username or password."
-            });
-
-            return;
-        }
-
         const isPasswordValid = await verifyPassword(
             account.password_hash,
-            loginData.password
+            password
         );
 
-        if (!isPasswordValid) {
-            res.status(401).json({
-                status: false,
-                message: "Invalid username or password."
+        if(!isPasswordValid){
+            return res.status(401).json({
+                success: false,
+                message: "Invalid username or password"
             });
-
-            return;
         }
 
-        if (!account.acc_status) {
-            res.status(403).json({
-                status: false,
-                message: "Your account has been deactivated."
+        if(!account.acc_status) {
+            return res.status(403).json({
+                success: false,
+                message: "Your account is disabled"
             });
-
-            return;
         }
 
         req.session.regenerate((error) => {
 
-            if (error) {
-                res.status(500).json({
-                    status: false,
-                    message: "Unable to create session."
+            if(error) {
+                return res.status(500).json({
+                    success: false,
+                    message: "Unable to create session"
                 });
-
-                return;
             }
 
-            req.session.auth = {
-                accountId: account.acc_id,
-                role: account.role,
-                expiresAt: Date.now() + sessionDuration
-            };
+            req.session.acc_id = account.acc_id;
 
             req.session.save((error) => {
 
                 if (error) {
-                    delete req.session.auth;
-
-                    req.session.destroy(() => {
-                        res.clearCookie(sessionCookieName, {
-                            path: "/"
-                        });
-
-                        res.status(500).json({
-                            status: false,
-                            message: "Unable to save session."
-                        });
+                    return res.status(500).json({
+                        success: false,
+                        message: "Unable to save session"
                     });
-
-                    return;
                 }
 
-                res.status(200).json({
-                    status: true,
-                    message: "Login successful.",
-                    account: {
-                        accountId: account.acc_id,
+                return res.status(200).json({
+                    success: true,
+                    message: "Login successful",
+                    user: {
+                        acc_id: account.acc_id,
+                        username: account.username,
                         role: account.role
                     }
                 });
             });
         });
 
-    } catch (error) {
-        res.status(500).json({
-            status: false,
-            message: "Login failed due to an error."
+    } catch(error) {
+        console.error("Login error : ", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
         });
     }
-});
+
+    
+})
 
 
-app.get("/api/auth/session", (req: Request, res: Response) => {
+// app.post("/api/auth/login", async (req: Request, res: Response) => {
 
-    res.set("Cache-Control", "no-store");
+//     res.set("Cache-Control", "no-store");
 
-    const auth = req.session.auth;
+//     if (req.get("Origin") !== frontendOrigin) {
+//         res.status(403).json({
+//             status: false,
+//             message: "Request origin is not permitted."
+//         });
 
-    if (auth === undefined) {
-        res.status(401).json({
-            status: false,
-            message: "Authentication required."
-        });
+//         return;
+//     }
 
-        return;
-    }
+//     const body: unknown = req.body;
 
-    if (Date.now() >= auth.expiresAt) {
+//     const loginData = validateRegistration(body);
 
-        req.session.destroy((error) => {
+//     if (loginData === null) {
+//         res.status(400).json({
+//             status: false,
+//             message: "Invalid login information."
+//         });
 
-            if (error) {
-                res.status(500).json({
-                    status: false,
-                    message: "Unable to destroy expired session."
-                });
+//         return;
+//     }
 
-                return;
-            }
+//     try {
 
-            res.clearCookie(sessionCookieName, {
-                path: "/"
+//         const result = await complaintPool.query<AccountRecord>(
+//             `SELECT acc_id, password_hash, acc_status, role
+//             FROM account
+//             WHERE LOWER(username COLLATE "C") =
+//                 LOWER($1::text COLLATE "C")`,
+//             [loginData.username]
+//         );
+
+//         const account = result.rows[0];
+
+//         if (account === undefined) {
+//             res.status(401).json({
+//                 status: false,
+//                 message: "Invalid username or password."
+//             });
+
+//             return;
+//         }
+
+//         const isPasswordValid = await verifyPassword(
+//             account.password_hash,
+//             loginData.password
+//         );
+
+//         if (!isPasswordValid) {
+//             res.status(401).json({
+//                 status: false,
+//                 message: "Invalid username or password."
+//             });
+
+//             return;
+//         }
+
+//         if (!account.acc_status) {
+//             res.status(403).json({
+//                 status: false,
+//                 message: "Your account has been deactivated."
+//             });
+
+//             return;
+//         }
+
+//         req.session.regenerate((error) => {
+
+//             if (error) {
+//                 res.status(500).json({
+//                     status: false,
+//                     message: "Unable to create session."
+//                 });
+
+//                 return;
+//             }
+
+//             req.session.auth = {
+//                 accountId: account.acc_id,
+//                 role: account.role,
+//                 expiresAt: Date.now() + sessionDuration
+//             };
+
+//             req.session.save((error) => {
+
+//                 if (error) {
+//                     delete req.session.auth;
+
+//                     req.session.destroy(() => {
+//                         res.clearCookie(sessionCookieName, {
+//                             path: "/"
+//                         });
+
+//                         res.status(500).json({
+//                             status: false,
+//                             message: "Unable to save session."
+//                         });
+//                     });
+
+//                     return;
+//                 }
+
+//                 res.status(200).json({
+//                     status: true,
+//                     message: "Login successful.",
+//                     account: {
+//                         accountId: account.acc_id,
+//                         role: account.role
+//                     }
+//                 });
+//             });
+//         });
+
+//     } catch (error) {
+//         res.status(500).json({
+//             status: false,
+//             message: "Login failed due to an error."
+//         });
+//     }
+// });
+
+app.get("/api/auth/me", async (req,res) => {
+
+    try{
+        if(!req.session.acc_id){
+            return res.status(401).json({
+                message: "Not authenticated"
             });
-
-            res.status(401).json({
-                status: false,
-                message: "Session has expired."
-            });
-        });
-
-        return;
-    }
-
-    res.status(200).json({
-        status: true,
-        message: "Session is valid.",
-        account: {
-            accountId: auth.accountId,
-            role: auth.role
         }
-    });
-});
+
+        const result = await complaintPool.query(
+            `SELECT acc_id, username, role, acc_status
+            FROM account
+            WHERE acc_id = $1`,
+            [req.session.acc_id]
+        );
+
+        const account = result.rows[0];
+
+        if(!account || account.acc_status){
+            return res.status(401).json({
+                success: false,
+                message: "Account unavailable"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            user: {
+                acc_id: account.acc_id,
+                username: account.username,
+                role: account.role
+            }
+        });
+
+    } catch (error) {
+        
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+})
+
+
+// app.get("/api/auth/session", (req: Request, res: Response) => {
+
+//     res.set("Cache-Control", "no-store");
+
+//     const auth = req.session.auth;
+
+//     if (auth === undefined) {
+//         res.status(401).json({
+//             status: false,
+//             message: "Authentication required."
+//         });
+
+//         return;
+//     }
+
+//     if (Date.now() >= auth.expiresAt) {
+
+//         req.session.destroy((error) => {
+
+//             if (error) {
+//                 res.status(500).json({
+//                     status: false,
+//                     message: "Unable to destroy expired session."
+//                 });
+
+//                 return;
+//             }
+
+//             res.clearCookie(sessionCookieName, {
+//                 path: "/"
+//             });
+
+//             res.status(401).json({
+//                 status: false,
+//                 message: "Session has expired."
+//             });
+//         });
+
+//         return;
+//     }
+
+//     res.status(200).json({
+//         status: true,
+//         message: "Session is valid.",
+//         account: {
+//             accountId: auth.accountId,
+//             role: auth.role
+//         }
+//     });
+// });
 
 
 app.post("/api/auth/logout", (req: Request, res: Response) => {
@@ -314,26 +465,6 @@ app.post("/api/auth/logout", (req: Request, res: Response) => {
             status: true,
             message: "Logout successful."
         });
-    });
-});
-
-
-
-app.get("/", (req: Request, res: Response) => {
-    res.status(200).send("Route is working!");
-});
-
-app.post("/test", (req : Request, res: Response) => {
-    res.status(200).json({
-        message: "Test route is working!",
-        status: true
-    });
-});
-
-app.get("/test", (req : Request, res: Response) => {
-    res.status(200).json({
-        message: "Test route is working!",
-        status: true
     });
 });
 
