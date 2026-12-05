@@ -4,7 +4,8 @@ import { useState, type FormEvent } from "react";
 
 export default function Login() {
 
-  const [error, setError] = useState<String | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   //Frontend validation
 
@@ -29,7 +30,7 @@ export default function Login() {
 
   const [success, setSuccess] = useState(false);
 
-  const handleLogin = (e: FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
@@ -39,9 +40,51 @@ export default function Login() {
 
     setSuccess(false);
 
-    if(validateForm(enteredUsername,enteredPassword)){
-      setSuccess(true);
+    if(!validateForm(enteredUsername,enteredPassword)){
+      return;
     }
+
+    setLoading(true);
+
+    try{
+
+      const response = await fetch(
+        "http://localhost:3000/api/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            username: enteredUsername,
+            password: enteredPassword
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if(!response.ok) {
+        setError(data.message);
+        return;
+      }
+
+      setError(null);
+      setSuccess(true);
+
+      console.log("Account ID:", data.user.acc_id);
+      console.log("Username:", data.user.username);
+      console.log("Role:", data.user.role);
+
+    } catch(error) {
+      console.error("Logging error : ", error);
+      setError("Unable to connect to the server");
+    } finally {
+      setLoading(false);
+    }
+
+    
   }
 
 
@@ -72,12 +115,17 @@ export default function Login() {
                 <input type="password" name="password" aria-label="Password" placeholder="Enter your password" autoComplete="current-password" required />
                 <svg className="password-eye" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
               </div>
+              {error && 
+                error !== "Username is required" &&
+                error !== "Password is required" && (
+                  <p className="validation-error">{error}</p>
+                )}
               {error === 'Password is required' && (
                 <p className="validation-error">{error}</p>
               )}
               {success && (<p className="validation-success">Successfully Validated</p>)}
             </div>
-            <button className="login-button" type="submit">Login</button>
+            <button className="login-button" type="submit" disabled={loading}>{loading? "Logging in..." : "Login"}</button>
           </form>
           <p className="register-line">Don't have an account? <a href="/register">Register</a></p>
         </div>
