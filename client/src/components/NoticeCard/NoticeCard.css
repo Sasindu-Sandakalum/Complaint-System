@@ -1,0 +1,36 @@
+.submission-card.notice-card {
+  inline-size: max(25vw, 18rem);
+  background-color: #eef4ff;
+}
+
+.notice-card .submission-card__meta {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.notice-card .submission-card__date {
+  grid-area: auto;
+  min-inline-size: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.notice-card .report-icon {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 36rem) {
+  .submission-card.notice-card {
+    inline-size: 100%;
+  }
+}
+
+@container submission-card (max-width: 19.5rem) {
+  .notice-card .submission-card__attachment {
+    aspect-ratio: 16 / 9;
+  }
+
+  .notice-card .submission-card__footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

@@ -1,0 +1,61 @@
+.announcement-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  inline-size: 60%;
+  max-inline-size: none;
+  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
+  margin-block-end: 0;
+  margin-inline-start: 3%;
+  padding: 0.75rem clamp(0.625rem, 1.8vw, 1.25rem);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.announcement-bar__copy {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.announcement-bar__title {
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+}
+
+.announcement-bar__button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #074b9c;
+  font: inherit;
+  cursor: pointer;
+}
+
+.announcement-bar__arrow {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.5rem;
+  background: #eaf1fa;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.announcement-bar__button:hover .announcement-bar__arrow {
+  background: var(--submission-border);
+}
+
+@media (max-width: 75rem) {
+  .announcement-bar {
+    inline-size: auto;
+    margin-inline: 3%;
+  }
+}

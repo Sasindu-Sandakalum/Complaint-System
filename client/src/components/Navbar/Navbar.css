@@ -1,0 +1,230 @@
+.site-navbar {
+  --navbar-navy: #0b1931;
+  --navbar-surface: #192e4d;
+  --navbar-border: #344a68;
+  --navbar-focus: #a9cdff;
+  position: relative;
+  z-index: 10;
+  background: var(--navbar-navy);
+  background-image: linear-gradient(110deg, var(--navbar-navy), #142b4b 55%, #203e63);
+  border-bottom: 1px solid var(--navbar-border);
+  color: #fff;
+  font: 500 0.875rem/1.35 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.site-navbar__inner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 80rem;
+  min-height: 4.75rem;
+  margin-inline: auto;
+  padding: 0.625rem clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.site-navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-navbar__brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+.site-navbar__brand img {
+  box-sizing: content-box;
+  display: block;
+  width: clamp(4rem, 9vw, 6.5rem);
+  height: auto;
+  padding: 0.375rem;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.site-navbar__links,
+.site-navbar__panel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.site-navbar__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.site-navbar__item:hover,
+.site-navbar__dropdown[open]>summary {
+  background: var(--navbar-surface);
+}
+
+.site-navbar :focus-visible {
+  outline: 2px solid var(--navbar-focus);
+  outline-offset: 2px;
+}
+
+.site-navbar__dropdown {
+  position: relative;
+}
+
+.site-navbar__dropdown>summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-navbar__dropdown>summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-navbar__dropdown>summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-top: -0.2rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.site-navbar__dropdown[open]>summary::after {
+  margin-top: 0.2rem;
+  transform: rotate(225deg);
+}
+
+.site-navbar__panel {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 0.5rem);
+  inset-inline-start: 0;
+  min-width: 10rem;
+  padding: 0.375rem;
+  border: 1px solid #d8e2ef;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--navbar-navy);
+  box-shadow: 0 0.75rem 1.75rem rgb(11 25 49 / 18%);
+}
+
+.site-navbar__panel a,
+.site-navbar__panel button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-navbar__panel a:hover,
+.site-navbar__panel button:hover {
+  background: #eaf1fa;
+}
+
+.site-navbar__panel :focus-visible {
+  outline-color: #28568e;
+  outline-offset: -2px;
+}
+
+.site-navbar__profile {
+  justify-self: end;
+}
+
+.site-navbar__profile>summary {
+  border: 1px solid var(--navbar-border);
+}
+
+.site-navbar__profile .site-navbar__panel {
+  inset-inline: auto 0;
+}
+
+.site-navbar__avatar {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #eaf1fa;
+  color: var(--navbar-navy);
+}
+
+.site-navbar__avatar::before,
+.site-navbar__avatar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.site-navbar__avatar::before {
+  top: 0.375rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+}
+
+.site-navbar__avatar::after {
+  bottom: 0.375rem;
+  width: 0.8125rem;
+  height: 0.4375rem;
+  border-radius: 0.5rem 0.5rem 0.1875rem 0.1875rem;
+}
+
+@media (max-width: 47rem) {
+  .site-navbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.625rem 0.5rem;
+    padding-block: 0.75rem 0.5rem;
+  }
+
+  .site-navbar__links {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--navbar-border);
+  }
+
+  .site-navbar__profile {
+    grid-area: 1 / 2;
+  }
+
+  .site-navbar__item {
+    padding-inline: 0.5rem;
+  }
+
+  .site-navbar__links .site-navbar__panel {
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+}

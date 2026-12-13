@@ -1,0 +1,77 @@
+.reaction-buttons {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: 0.375rem;
+  border-radius: 0.5rem;
+  background: #f2f6fb;
+  color: #0e1335;
+  font: 700 0.8125rem/1.4 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.reaction-buttons__button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1875rem;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reaction-buttons__button:focus-visible {
+  outline: 2px solid #28568e;
+  outline-offset: 2px;
+}
+
+.reaction-buttons__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  font: 400 1.125rem/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.reaction-buttons__count {
+  min-inline-size: 0;
+  color: #222b40;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .reaction-buttons {
+    gap: 0.25rem 0.375rem;
+  }
+
+  .reaction-buttons__button {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reaction-buttons__icon {
+    transition: transform 180ms ease-out;
+  }
+
+  .reaction-buttons__button:is(:hover, :focus-visible) > .reaction-buttons__icon {
+    transform: translateY(-2px) scale(1.2);
+  }
+}

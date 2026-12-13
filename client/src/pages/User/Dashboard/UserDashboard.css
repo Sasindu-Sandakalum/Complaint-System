@@ -1,0 +1,88 @@
+.user-dashboard {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #f5f8fd;
+}
+
+.user-dashboard::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url("/nibm-campus-backdrop.png") center bottom / cover no-repeat;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.user-dashboard > .site-navbar {
+  position: sticky;
+  inset-block-start: 0;
+}
+
+.user-dashboard__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(42%);
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
+  margin-block-end: 1rem;
+  margin-inline: 3%;
+}
+
+.user-dashboard__header > .announcement-bar {
+  inline-size: auto;
+  margin: 0;
+}
+
+.user-dashboard__add-submission {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.125rem);
+  border: 0;
+  border-radius: 0.625rem;
+  background: #003b7b;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(0.75rem, 2.5vw, 0.875rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.user-dashboard__add-submission:hover {
+  background: #2b629f;
+}
+
+.user-dashboard__add-submission:focus-visible {
+  outline: 2px solid #0b1931;
+  outline-offset: 3px;
+}
+
+.user-dashboard__add-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 36rem) {
+  .user-dashboard__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width > 75rem) {
+  .user-dashboard__header > .announcement-bar {
+    inline-size: min(60vw, 100%);
+  }
+}
+
+@media (orientation: portrait) {
+  .user-dashboard::before {
+    background-position: 60% bottom;
+  }
+}

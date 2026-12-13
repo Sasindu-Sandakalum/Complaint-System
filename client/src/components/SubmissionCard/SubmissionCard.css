@@ -1,0 +1,281 @@
+.submission-card {
+  --submission-navy: #0e1335;
+  --submission-border: #d8e2ef;
+  --submission-muted: #495365;
+  box-sizing: border-box;
+  container: submission-card / inline-size;
+  inline-size: max(50vw, 25rem);
+  max-inline-size: min(100%, 94vw);
+  margin-block-end: 1rem;
+  padding: clamp(0.875rem, 2vw, 1.5rem);
+  border: 1px solid #e3eaf4;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--submission-navy);
+  box-shadow: 0 0.25rem 1rem rgb(26 49 92 / 14%);
+  font: 400 0.875rem/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.submission-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: space-between;
+}
+
+.submission-card__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--submission-muted);
+  font-size: 0.75rem;
+}
+
+.submission-card__meta > :is(.complaint-label, .feedback-label, .suggestion-label) {
+  margin: 0;
+}
+
+.submission-card__date {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid #cbd5e1;
+}
+
+.submission-card__calendar {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.submission-card__id {
+  justify-self: end;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #e3eaf4;
+  color: #222b40;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.submission-card__title {
+  margin: 0.75rem 0 0.375rem;
+  font-size: clamp(1.1875rem, 2vw, 1.625rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.submission-card__description {
+  margin: 0;
+  color: var(--submission-muted);
+}
+
+.submission-card__details {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.submission-card__details::details-content {
+  content-visibility: visible;
+}
+
+.submission-card__details:not([open]) > .submission-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.submission-card__details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-top: 0.375rem;
+  border-radius: 0.25rem;
+  color: #074b9c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submission-card__details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.submission-card__details > summary::before {
+  content: "";
+  flex: none;
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.submission-card__details[open] > summary::before {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+.submission-card__details:not([open]) .submission-card__read-less,
+.submission-card__details[open] .submission-card__read-more {
+  display: none;
+}
+
+.submission-card__attachment {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.7 / 1;
+  margin: 0.875rem 0;
+  border-radius: 0.75rem;
+  background: #edf3fa;
+}
+
+.submission-card__attachment img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+.submission-card__attachment-count {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.375rem;
+  background: rgb(18 30 43 / 75%);
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow: 0 2px 8px rgb(11 25 49 / 18%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.submission-card__image-icon {
+  position: relative;
+  inline-size: 0.9375rem;
+  block-size: 0.8125rem;
+  border: 1px solid currentColor;
+  border-radius: 0.1875rem;
+}
+
+.submission-card__image-icon::before {
+  content: "";
+  position: absolute;
+  inset: 35% 1px 1px;
+  background: currentColor;
+  clip-path: polygon(0 100%, 33% 38%, 52% 65%, 72% 18%, 100% 100%);
+}
+
+.submission-card__image-icon::after {
+  content: "";
+  position: absolute;
+  inset: 2px auto auto 2px;
+  inline-size: 2px;
+  block-size: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.submission-card__report {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  margin-inline-start: auto;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #fce8ea;
+  color: #c32832;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submission-card__report:hover {
+  background: #f8d4d9;
+  color: #a52430;
+}
+
+.submission-card :focus-visible {
+  outline: 2px solid #28568e;
+  outline-offset: 2px;
+}
+
+.submission-card__flag-icon {
+  position: relative;
+  inline-size: 0.875rem;
+  block-size: 1rem;
+  border-inline-start: 2px solid currentColor;
+}
+
+.submission-card__flag-icon::before {
+  content: "";
+  position: absolute;
+  inset: 1px 0 auto 0;
+  block-size: 0.625rem;
+  background: linear-gradient(135deg, #e75965, currentColor);
+  clip-path: polygon(0 0, 100% 0, 75% 50%, 100% 100%, 0 100%);
+}
+
+.submission-card__screen-reader-text {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 36rem) {
+  .submission-card {
+    inline-size: 100%;
+  }
+}
+
+@container submission-card (max-width: 24rem) {
+  .submission-card__meta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .submission-card__date {
+    grid-area: 2 / 1 / 3 / -1;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .submission-card__id {
+    grid-area: 1 / 2;
+  }
+
+  .submission-card__attachment {
+    aspect-ratio: 2.2 / 1;
+  }
+
+  .submission-card__details > summary {
+    min-block-size: 2.75rem;
+  }
+
+  .submission-card__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .submission-card__footer > .report-icon {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+}
