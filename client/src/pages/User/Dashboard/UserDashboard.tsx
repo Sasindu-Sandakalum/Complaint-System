@@ -11,7 +11,7 @@ export default function UserDashboard() {
     return (
         <div className="user-dashboard">
 
-            <Navbar links={ userLinks }/>
+            <Navbar links={ userLinks } homePath="/user/dashboard"/>
 
             <div className="user-dashboard__header">
                 <Announcementbar/>

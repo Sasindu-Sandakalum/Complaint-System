@@ -1,36 +1,91 @@
 import "./Navbar.css";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import type { NavigationLink } from "../../types/navType";
+import { useEffect, useState } from "react";
 
 type NavbarProps = {
   links: NavigationLink[];
+  homePath: string;
 };
 
-export default function Navbar( { links } : NavbarProps ) {
+export default function Navbar( { links, homePath } : NavbarProps ) {
+
+  const [username, setUsername] = useState<string | null>(null);
+  const [usernameError, setUsernameError] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const navigate = useNavigate();
+
+  useEffect (() => {
+    const loadUsername = async () => {
+      try {
+        const response = await fetch(
+          "http://127.0.0.1:3000/api/auth/me",
+          {
+            credentials: "include"
+          }
+        );
+
+        if(!response.ok) {
+          throw new Error("Unable to load username");
+        }
+
+        const data = await response.json();
+        setUsername(data.user.username);
+
+      } catch(error) {
+        console.error(error);
+        setUsernameError(true);
+      }
+    };
+
+    loadUsername();
+  }, []);
+
+  async function handleLogout() {
+
+    setLoggingOut(true);
+
+    try {
+
+      const response = await fetch(
+        "http://127.0.0.1:3000/api/auth/logout",
+        {
+          method: "POST",
+          credentials: "include"
+        }
+      );
+
+      if (response.ok) {
+
+        navigate("/login", { replace: true });
+
+      } else {
+
+        alert("Logout failed. Please try again.");
+
+      }
+
+    } catch (error) {
+
+      console.error("Logout error:", error);
+
+      alert("Unable to connect to the server.");
+
+    } finally {
+
+      setLoggingOut(false);
+
+    }
+  }
+
   return (
     <nav className="site-navbar" aria-label="Main navigation">
       <div className="site-navbar__inner">
-        <a className="site-navbar__brand" href="/user/dashboard">
+        <NavLink className="site-navbar__brand" to={homePath}>
           <img src="/nibm-logo.png" alt="NIBM" width="3509" height="900" />
           <span>Complaint System</span>
-        </a>
-
-        {/* <ul className="site-navbar__links">
-          <li><a className="site-navbar__item" href="/user/dashboard">Home</a></li>
-          <li>
-            <details className="site-navbar__dropdown" name="site-navbar-dropdowns">
-              <summary className="site-navbar__item">Explore</summary>
-              <ul className="site-navbar__panel">
-                <li><a href="/user/complaints">Complaints</a></li>
-                <li><a href="/user/suggestions">Suggestions</a></li>
-                <li><a href="/user/feedback">Feedback</a></li>
-                <li><a href="/user/notices">Notices</a></li>
-              </ul>
-            </details>
-          </li>
-          <li><a className="site-navbar__item" href="/user/submissions">My Submissions</a></li>
-        </ul> */}
-
+        </NavLink>
         <div className="site-navbar__links">
           {links.map((link) => (
             "path" in link ? (
@@ -55,10 +110,16 @@ export default function Navbar( { links } : NavbarProps ) {
         <details className="site-navbar__dropdown site-navbar__profile" name="site-navbar-dropdowns">
           <summary className="site-navbar__item">
             <span className="site-navbar__avatar" aria-hidden="true" />
-            <span>Username</span>
+            <span>{usernameError ? "User" : username ?? "Loading..."}</span>
           </summary>
           <div className="site-navbar__panel">
-            <button type="button">Log out</button>
+            <button 
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              {loggingOut ? "Logging out..." : "Logout"}
+            </button>
           </div>
         </details>
       </div>

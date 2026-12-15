@@ -47,8 +47,6 @@ app.use(express.json());
 
 //session creation
 
-//session creation
-
 app.use(session({
     secret: randomBytes(32).toString("hex"),
     resave: false,
@@ -315,6 +313,31 @@ app.get("/api/auth/me", async (req, res) => {
             message: "Internal server error"
         });
     }
+});
+
+
+app.post("/api/auth/logout", (req,res) => {
+    req.session.destroy((error) => {
+
+        if(error) {
+            return res.status(500).json({
+                success: false,
+                message: "Logout Failed"
+            });
+        }
+
+        res.clearCookie("connect.sid", {
+            path: "/",
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax"
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Logout successful"
+        });
+    });
 });
 
 
