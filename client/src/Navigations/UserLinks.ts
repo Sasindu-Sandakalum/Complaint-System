@@ -10,23 +10,23 @@ export const userLinks : NavigationLink[] = [
         SubLinks : [
         {
             label: "Complaints",
-            path: "/user/dashboard/complaints"
+            path: "/user/complaints"
         },
         {
             label: "Suggestions",
-            path: "/user/dashboard/suggestions"
+            path: "/user/suggestions"
         },
         {
             label: "Feedback",
-            path: "/user/dashboard/feedback"
+            path: "/user/feedback"
         },
         {
             label: "Notices",
-            path: "/user/dashboard/notices"
+            path: "/user/notices"
         }]
     },
     {
         label: "My Submissions",
-        path: "/user/dashboard/mysubmissions"
+        path: "/user/mysubmissions"
     },
 ];

@@ -264,6 +264,11 @@ app.post("/api/login", async (req, res) => {
 });
 
 
+app.post("/api/submit", async (req: Request, res: Response) => {
+    const body: unknown = req.body;
+})
+
+
 app.get("/api/auth/me", async (req, res) => {
 
     if(!req.session.acc_id) {

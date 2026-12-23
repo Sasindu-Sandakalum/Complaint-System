@@ -1,0 +1,643 @@
+/* The shared dashboard supplies the navigation above this page. */
+.user-dashboard:has(> .create-submission) {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-dashboard > .create-submission {
+  flex: 1;
+  min-height: auto;
+}
+
+.create-submission {
+  --ink: #002855;
+  --muted: #304e73;
+  --border: #d9dfeb;
+  --blue: #1d50db;
+  --error: #d42d1d;
+  --page-gap: clamp(0.75rem, 2vh, 2rem);
+  position: relative;
+  min-height: 100dvh;
+  padding: var(--page-gap) 4%;
+  color: var(--ink);
+  font: 400 1rem/1.4 Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.create-submission * {
+  box-sizing: border-box;
+}
+
+.create-submission svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.create-submission__breadcrumb,
+.create-submission__main {
+  width: min(100%, clamp(46rem, min(60vw, 79dvh), 80rem));
+  margin-inline: auto;
+}
+
+.create-submission__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: 1.25em;
+  font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
+  color: #94a3bb;
+}
+
+.create-submission__breadcrumb [aria-current] {
+  color: #17233b;
+  font-weight: 600;
+}
+
+.create-submission__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  color: #627591;
+  text-decoration: none;
+}
+
+.create-submission .create-submission__back svg {
+  width: 2.65em;
+  height: 2.65em;
+  padding: 0.6em;
+  border: 1px solid #dfe4ed;
+  border-radius: 50%;
+  background: white;
+  color: #243149;
+  box-shadow: 0 2px 5px #23304f0d;
+}
+
+.create-submission__back:hover,
+.create-submission .create-submission__back:hover svg {
+  color: var(--blue);
+}
+
+.create-submission__main {
+  --pad: 2.2em;
+  --gap: 2em;
+  --field: 2.95em;
+  --radius: 0.7em;
+  padding: var(--pad) var(--pad) 0;
+  border: 1px solid #dfe4ed;
+  border-radius: 1.05em;
+  background: white;
+  box-shadow: 0 0.75em 2em #23304f0d, 0 2px 5px #23304f04;
+  font-size: clamp(0.9375rem, min(1.15vw, 1.39dvh), 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.create-submission :is(h1, p, fieldset, input, figure) {
+  margin: 0;
+}
+
+.create-submission__intro h1 {
+  font-size: 1.8em;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.create-submission__intro p {
+  color: var(--muted);
+  margin: 0.55em 0 var(--gap);
+}
+
+.submission-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.submission-form :is(fieldset, legend) {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.submission-form :is(button, input, textarea, select, kbd) {
+  font: inherit;
+  color: inherit;
+}
+
+.submission-form :is(button, select, [type="radio"], [type="checkbox"], label:not([for])) {
+  cursor: pointer;
+}
+
+.submission-form legend,
+.submission-form :where(label[for], .submission-form__caption) {
+  display: block;
+  margin-bottom: 0.7em;
+  font-weight: 500;
+}
+
+.submission-form__asterisk {
+  color: var(--error);
+}
+
+.submission-form strong {
+  font-weight: 600;
+}
+
+.submission-form small {
+  color: var(--muted);
+  font-size: 0.84em;
+  font-weight: 400;
+}
+
+.create-submission :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Submission types */
+.submission-form__types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85em;
+}
+
+.submission-form__types label {
+  --accent: #ed610f;
+  --tint: #fcebd5;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.9em;
+  border: 1px solid #dfe5ef;
+  border-radius: 0.85em;
+  font-weight: 600;
+}
+
+.submission-form__types label:has([value="feedback"]) {
+  --accent: #079766;
+  --tint: #d2f8e7;
+}
+
+.submission-form__types label:has([value="suggestion"]) {
+  --accent: #1d5be3;
+  --tint: #deebff;
+}
+
+.submission-form__types label:hover,
+.submission-form__types label:has(:checked) {
+  border-color: var(--accent);
+}
+
+.submission-form__types label:has(:checked) {
+  background: color-mix(in srgb, var(--tint) 42%, white);
+  box-shadow: 0 0 0 0.18em color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.submission-form__types svg {
+  width: 2.65em;
+  height: 2.65em;
+  padding: 0.63em;
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.submission-form__types small,
+#visibility-help {
+  display: block;
+  margin-top: 0.1em;
+}
+
+.submission-form__types input {
+  appearance: none;
+  order: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 1.35em;
+  height: 1.35em;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: white;
+}
+
+.submission-form__types input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.submission-form__types input:checked::before {
+  content: "";
+  width: 0.55em;
+  height: 0.27em;
+  border: solid white;
+  border-width: 0 0 0.12em 0.12em;
+  transform: translateY(-0.08em) rotate(-45deg);
+}
+
+/* Shared fields */
+.submission-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+  gap: 1.35em;
+}
+
+.submission-form:has([value="feedback"]:checked) .submission-form__row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.submission-form:has([value="feedback"]:checked) :is(.submission-form__category, .submission-form__visibility) {
+  display: none;
+}
+
+.submission-form :is([type="text"], select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: var(--field);
+  padding: 0.65em 1em;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.submission-form :is([type="text"], select, textarea):focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px #1d50db1c;
+}
+
+.submission-form ::placeholder,
+.submission-form select:has(option[value=""]:checked) {
+  color: #50698a;
+  opacity: 1;
+}
+
+.submission-form__category {
+  position: relative;
+}
+
+.submission-form select {
+  appearance: none;
+  padding-right: 2.5em;
+}
+
+.submission-form option {
+  color: var(--ink);
+}
+
+.submission-form__category::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--field) / 2 - 0.125em);
+  right: 1.2em;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid #405174;
+  border-width: 0 0.09em 0.09em 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.submission-form .submission-form__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em 1em;
+  flex-wrap: wrap;
+}
+
+.submission-form__caption label[for] {
+  margin: 0;
+}
+
+.submission-form .submission-form__description textarea {
+  height: 10em;
+  padding: 0.9em 1em;
+  resize: vertical;
+}
+
+/* Attachments and visibility */
+.submission-form .submission-form__badge {
+  padding: 0.15em 0.75em;
+  border: 1px solid #dfe5ee;
+  border-radius: 2em;
+  background: #f7f9fc;
+  font-size: 0.78em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.submission-form__upload-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.65em;
+}
+
+.submission-form__upload,
+.submission-form__preview {
+  flex: none;
+  width: min(100%, 5rem);
+  aspect-ratio: 1;
+  border-radius: 0.7rem;
+}
+
+.submission-form__upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px dashed var(--blue);
+  background: #f1f6ff;
+  color: var(--blue);
+  font-size: 0.875rem;
+}
+
+.submission-form__upload:hover,
+.submission-form__upload:has(:focus-visible) {
+  background: #e4eeff;
+}
+
+.submission-form__upload:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.submission-form__upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.submission-form__upload input::file-selector-button {
+  cursor: pointer;
+}
+
+.create-submission .submission-form__upload svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.submission-form__upload:has(input:disabled) {
+  opacity: 0.5;
+  background: #f3f4f6;
+  border-color: #aab3c2;
+  color: #7b8494;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.submission-form__upload:has(input:disabled) svg,
+.submission-form__upload:has(input:disabled) span {
+  cursor: not-allowed;
+}
+
+.submission-form__preview {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  background: #f7f9fc;
+}
+
+.submission-form__visibility svg {
+  width: 2.6em;
+  height: 2.6em;
+  padding: 0.65em;
+  background: white;
+  border: 1px solid #dfe4ed;
+  border-radius: var(--radius);
+}
+
+.submission-form__visibility {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 1.1em 1.25em;
+  border: 1px solid #dfe5ef;
+  border-radius: 0.85em;
+  background: #f7f9fc;
+}
+
+.submission-form__visibility svg {
+  color: #4a5570;
+}
+
+.submission-form__visibility .submission-form__badge {
+  margin-left: 0.65em;
+  background: white;
+}
+
+.submission-form__visibility input {
+  appearance: none;
+  flex: none;
+  margin-left: auto;
+  background: #bcc7d8;
+  width: 3.2em;
+  padding: 0.2em;
+  border-radius: 2em;
+}
+
+.submission-form__visibility input::before {
+  content: "";
+  display: block;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #1c2a4930;
+}
+
+.submission-form__visibility input:checked {
+  background: var(--blue);
+}
+
+.submission-form__visibility input:checked::before {
+  transform: translateX(100%);
+}
+
+.submission-form__visibility:has(:checked) .submission-form__badge {
+  display: none;
+}
+
+.submission-form [role="alert"] {
+  color: var(--error);
+}
+
+.submission-form [role="status"] {
+  color: #126645;
+}
+
+.submission-form__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0.45em calc(-1 * var(--pad)) 0;
+  padding: 1.5em var(--pad);
+  background: #f8f9fc;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 1.05em 1.05em;
+}
+
+.submission-form__privacy {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.85em;
+  max-width: 31em;
+  color: var(--muted);
+  font-size: 0.84em;
+}
+
+.submission-form__actions {
+  display: flex;
+  flex: none;
+  gap: 0.75em;
+}
+
+.submission-form__actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  white-space: nowrap;
+  padding: 0.65em 1.25em;
+  min-height: max(2.85em, 44px);
+  border: 1px solid #cfd8e7;
+  border-radius: var(--radius);
+  background: white;
+  font-weight: 600;
+}
+
+.submission-form__actions [type="reset"]:hover {
+  background: #eff3fa;
+}
+
+.submission-form__actions [type="submit"] {
+  color: white;
+  border-color: #1444c1;
+  background: linear-gradient(#2154dc, #1746c9);
+  box-shadow: 0 0.25em 0.6em #1e4fcc30;
+}
+
+.submission-form__actions [type="submit"]:hover {
+  background: #123cb4;
+}
+
+.submission-form__actions kbd {
+  padding: 0.1em 0.5em;
+  font-size: 0.78em;
+  border-radius: 0.45em;
+  background: #ffffff26;
+}
+
+@media (max-width: 55rem) {
+  .create-submission {
+    padding-inline: 1rem;
+  }
+
+}
+
+@media (max-width: 50rem) {
+  .create-submission__main {
+    --pad: clamp(1rem, 4vw, 1.75rem);
+    --gap: 1.65em;
+  }
+
+  .submission-form__types label {
+    gap: 0.45em;
+    padding: 0.65em;
+  }
+
+  .submission-form__types svg {
+    width: 2em;
+    height: 2em;
+    padding: 0.35em;
+  }
+
+  .submission-form__actions kbd {
+    display: none;
+  }
+
+  .submission-form :is([type="text"], textarea, select) {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 43rem) {
+  .create-submission {
+    padding: 0.75rem;
+  }
+
+  .create-submission__intro h1 {
+    font-size: 1.55em;
+  }
+
+  .submission-form input::placeholder {
+    text-overflow: ellipsis;
+  }
+
+  .submission-form__types,
+  .submission-form__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85em;
+  }
+
+  .submission-form__row {
+    gap: var(--gap);
+  }
+
+  .submission-form__types label {
+    gap: 0.8em;
+    padding: 0.85em;
+  }
+
+  .submission-form__types span {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.65em;
+  }
+
+  .submission-form__visibility {
+    gap: 0.6em;
+    padding: 0.9em;
+  }
+
+  .submission-form__visibility svg {
+    display: none;
+  }
+
+  .submission-form__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .submission-form__actions button {
+    flex: 1;
+    padding-inline: 0.5em;
+  }
+}
+
+@media (forced-colors: active) {
+  .submission-form input:is([type="radio"], [type="checkbox"]) {
+    appearance: auto;
+  }
+
+  .submission-form input::before {
+    display: none;
+  }
+}

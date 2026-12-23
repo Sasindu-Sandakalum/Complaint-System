@@ -1,21 +1,17 @@
+import { useNavigate } from "react-router";
 import Announcementbar from "../../../components/Announcementbar/Announcementbar";
-import Navbar from "../../../components/Navbar/Navbar";
 import NoticeCard from "../../../components/NoticeCard/NoticeCard";
 import SubmissionCard from "../../../components/SubmissionCard/SubmissionCard";
 
-import { userLinks } from "../../../Navigations/UserLinks";
-import "./UserDashboard.css";
-
 export default function UserDashboard() {
 
+    const navigate = useNavigate();
+
     return (
-        <div className="user-dashboard">
-
-            <Navbar links={ userLinks } homePath="/user/dashboard"/>
-
+        <div>
             <div className="user-dashboard__header">
                 <Announcementbar/>
-                <button className="user-dashboard__add-submission" type="button">
+                <button className="user-dashboard__add-submission" type="button" onClick={() => navigate("/user/createsubmission")}>
                     <span className="user-dashboard__add-icon" aria-hidden="true">+</span>
                     Add Submission
                 </button>
@@ -25,8 +21,6 @@ export default function UserDashboard() {
                 <SubmissionCard/>
                 <NoticeCard/>
             </div>
-
-            
 
         </div>
     );
